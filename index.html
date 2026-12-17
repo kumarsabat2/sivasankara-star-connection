@@ -1396,6 +1396,25 @@
         try { activeUser = JSON.parse(saved); showApp(); } catch (e) {}
       }
     })();
+    // Auto-sync every 30 seconds while the app is open
+setInterval(() => {
+  if (getToken() && activeUser && !document.hidden) {
+    // Don't interrupt while a modal (Add/Edit/Pay/Settings) is open
+    const anyModalOpen = ['customerModal', 'payModal', 'settingsModal'].some(
+      id => !document.getElementById(id).classList.contains('hidden')
+    );
+    if (!anyModalOpen) {
+      syncNow(true);
+    }
+  }
+}, 30000);
+
+// Auto-sync immediately when switching back to the browser tab / phone
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && getToken() && activeUser) {
+    syncNow(true);
+  }
+});
   </script>
 </body>
 </html>

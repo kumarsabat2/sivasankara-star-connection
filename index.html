@@ -1142,8 +1142,7 @@
         const p = monthPays[c.id];
         lines.push([c.tv, c.name, c.mobile, c.street, c.address || '', c.startDate, c.fee, p ? 'Paid' : 'Pending', p ? p.mode : '', p ? p.by : '']);
       });
-      const csv = lines.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('
-');
+      const csv = lines.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
       a.download = `sivasankara_star_${month}.csv`;

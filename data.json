@@ -2,9 +2,9 @@
   "users": [
     {
       "id": "u1",
-      "username": "uncle",
+      "username": "siba",
       "pass": "star123",
-      "name": "Uncle (Owner)",
+      "name": "Siba Prasad",
       "role": "Admin"
     },
     {

@@ -74,19 +74,16 @@
 
     .login-card {
       width: 100%;
-      max-width: 440px;
+      max-width: 420px;
       background: linear-gradient(160deg, rgba(18, 27, 56, 0.96), rgba(10, 15, 34, 0.98));
       border: 1px solid var(--border);
       border-radius: 24px;
-      padding: 28px 24px;
+      padding: 32px 24px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 40px rgba(251, 191, 36, 0.08);
       backdrop-filter: blur(14px);
     }
 
-    .brand-hero {
-      text-align: center;
-      margin-bottom: 22px;
-    }
+    .brand-hero { text-align: center; margin-bottom: 24px; }
 
     .star-logo-wrap {
       width: 86px;
@@ -99,7 +96,6 @@
       justify-content: center;
       box-shadow: 0 0 32px rgba(251, 191, 36, 0.45);
       border: 2px solid rgba(255,255,255,0.35);
-      position: relative;
     }
 
     .live-pill {
@@ -142,11 +138,7 @@
       line-height: 1.25;
     }
 
-    .brand-hero p {
-      color: var(--muted);
-      font-size: 13px;
-      margin-top: 4px;
-    }
+    .brand-hero p { color: var(--muted); font-size: 13px; margin-top: 4px; }
 
     .form-group { margin-bottom: 14px; }
 
@@ -179,7 +171,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
       border: none;
       border-radius: 12px;
       padding: 11px 16px;
@@ -190,6 +182,7 @@
     }
 
     .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
     .btn-gold {
       width: 100%;
@@ -205,7 +198,7 @@
     .btn-sm { padding: 7px 11px; font-size: 12px; border-radius: 10px; }
 
     .login-error {
-      margin-top: 10px;
+      margin-top: 12px;
       padding: 9px 12px;
       border-radius: 10px;
       background: rgba(239, 68, 68, 0.16);
@@ -215,50 +208,21 @@
       text-align: center;
     }
 
-    .quick-creds {
-      margin-top: 18px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border-soft);
-    }
-
-    .quick-creds-title {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
-      color: var(--muted);
-      margin-bottom: 10px;
+    .login-footer-tip {
+      margin-top: 16px;
       text-align: center;
-      font-weight: 700;
+      font-size: 12px;
+      color: var(--muted);
     }
 
-    .cred-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
-
-    .cred-btn {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(251, 191, 36, 0.25);
-      color: #e2e8f0;
-      cursor: pointer;
-      font-size: 12.5px;
-      text-align: left;
-      transition: background 0.18s, border-color 0.18s;
-    }
-
-    .cred-btn:hover, .cred-btn:active {
-      background: rgba(251, 191, 36, 0.14);
-      border-color: var(--gold);
-    }
-
-    .cred-btn code {
+    .link-btn {
+      background: none;
+      border: none;
       color: #fde68a;
-      background: rgba(0, 0, 0, 0.35);
-      padding: 2px 7px;
-      border-radius: 6px;
-      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 12px;
+      text-decoration: underline;
     }
 
     /* ---------------- APP SHELL ---------------- */
@@ -314,6 +278,25 @@
       font-size: 12.5px;
       font-weight: 700;
       color: #bfdbfe;
+    }
+
+    .sync-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: rgba(148, 163, 184, 0.14);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: #cbd5e1;
+      cursor: pointer;
+    }
+    .sync-chip.online {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
     }
 
     .monitor-banner {
@@ -465,28 +448,60 @@
       position: fixed;
       inset: 0;
       z-index: 50;
-      background: rgba(2, 6, 23, 0.8);
+      background: rgba(2, 6, 23, 0.82);
       backdrop-filter: blur(6px);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 16px;
+      overflow-y: auto;
     }
 
     .modal {
       width: 100%;
-      max-width: 440px;
+      max-width: 480px;
       background: #111a36;
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 20px;
       box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+      max-height: 92vh;
+      overflow-y: auto;
     }
 
     .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
     .modal-head h3 { font-size: 17px; font-weight: 800; color: #fde68a; }
 
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 14px;
+      background: rgba(5, 8, 20, 0.55);
+      padding: 4px;
+      border-radius: 12px;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 8px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: rgba(251, 191, 36, 0.18); color: #fde68a; }
+
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .user-edit-card {
+      background: rgba(5, 8, 20, 0.45);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
 
     .footer-note { text-align: center; color: var(--muted); font-size: 12px; margin-top: 22px; }
 
@@ -503,13 +518,15 @@
       padding: 10px 18px;
       border-radius: 999px;
       box-shadow: 0 10px 25px rgba(0,0,0,0.45);
+      white-space: nowrap;
     }
+    .toast.error { background: #ef4444; color: #fff; }
   </style>
 </head>
 <body>
   <div class="starfield"></div>
 
-  <!-- ================= LOGIN PAGE ================= -->
+  <!-- ================= LOGIN PAGE (NO CREDENTIALS SHOWN) ================= -->
   <section id="loginScreen">
     <div class="login-card">
       <div class="brand-hero">
@@ -527,35 +544,22 @@
         <p>Jagapur Village • Doorstep Billing & Live Collection Portal</p>
       </div>
 
-      <form id="loginForm">
+      <form id="loginForm" autocomplete="on">
         <div class="form-group">
           <label for="loginUser">Username</label>
-          <input id="loginUser" class="input" type="text" placeholder="Enter username (e.g. uncle)" required autocomplete="username" />
+          <input id="loginUser" class="input" type="text" placeholder="Enter your username" required autocomplete="username" />
         </div>
         <div class="form-group">
           <label for="loginPass">Password</label>
-          <input id="loginPass" class="input" type="password" placeholder="Enter password" required autocomplete="current-password" />
+          <input id="loginPass" class="input" type="password" placeholder="Enter your password" required autocomplete="current-password" />
         </div>
         <button type="submit" class="btn btn-gold">Sign In to Collection Portal →</button>
         <div id="loginError" class="login-error hidden"></div>
       </form>
 
-      <div class="quick-creds">
-        <div class="quick-creds-title">Team Login (Tap Any Account to Sign In Immediately)</div>
-        <div class="cred-grid">
-          <button type="button" class="cred-btn" onclick="quickLogin('uncle','star123')">
-            <span><strong>👑 Uncle (Owner / Admin)</strong></span>
-            <code>uncle / star123</code>
-          </button>
-          <button type="button" class="cred-btn" onclick="quickLogin('ramesh','ramesh123')">
-            <span><strong>🛵 Ramesh (Collector)</strong></span>
-            <code>ramesh / ramesh123</code>
-          </button>
-          <button type="button" class="cred-btn" onclick="quickLogin('suresh','suresh123')">
-            <span><strong>🛵 Suresh (Collector)</strong></span>
-            <code>suresh / suresh123</code>
-          </button>
-        </div>
+      <div class="login-footer-tip">
+        <span id="loginSyncStatus">Cloud sync not configured on this device.</span><br />
+        <button type="button" class="link-btn" style="margin-top:6px;" onclick="openSettingsModal('sync')">⚙ Connect GitHub Cloud Sync</button>
       </div>
     </div>
   </section>
@@ -578,8 +582,10 @@
       </div>
 
       <div class="topbar-actions">
-        <span class="user-chip" id="activeUserChip">👤 Uncle</span>
-        <input type="month" id="monthPicker" class="input" style="width:155px;padding:7px 10px;font-size:13px;" />
+        <span class="user-chip" id="activeUserChip">👤 User</span>
+        <span class="sync-chip" id="syncStatusChip" onclick="syncNow()" title="Click to sync latest data from GitHub">☁ Local Only</span>
+        <input type="month" id="monthPicker" class="input" style="width:150px;padding:7px 10px;font-size:13px;" />
+        <button class="btn btn-ghost btn-sm" onclick="openSettingsModal('account')">⚙ Settings</button>
         <button class="btn btn-ghost btn-sm" onclick="exportCSV()">⬇ CSV</button>
         <button class="btn btn-red btn-sm" onclick="logout()">Logout</button>
       </div>
@@ -589,7 +595,7 @@
       <div>
         <strong style="color:#fde68a;font-size:14px;">📡 Live Star Signal & Collection Monitor</strong>
         <div style="font-size:12px;color:#cbd5e1;margin-top:2px;">
-          Mark payments instantly at the doorstep so other collectors never ask the same house twice.
+          Mark payments instantly at the doorstep. With GitHub Sync enabled, every update saves to <code>data.json</code> automatically.
         </div>
       </div>
       <div class="signal-badges">
@@ -670,7 +676,7 @@
     </section>
 
     <footer class="footer-note">
-      ★ Sivasankara Star Connection — Jagapur Village • Saved locally on this device (for live multi-phone sync, connect to a cloud database).
+      ★ Sivasankara Star Connection — Jagapur Village • Secure GitHub-Synced Collection Portal
     </footer>
   </main>
 
@@ -747,17 +753,87 @@
     </div>
   </div>
 
+  <!-- SETTINGS MODAL (GITHUB SYNC + CHANGE USERNAME/PASSWORD) -->
+  <div id="settingsModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>⚙ Settings & Account Control</h3>
+        <button class="btn btn-ghost btn-sm" onclick="closeSettingsModal()">✕</button>
+      </div>
+
+      <div class="tabs">
+        <button type="button" class="tab-btn active" id="tabSyncBtn" onclick="switchSettingsTab('sync')">☁ GitHub Sync</button>
+        <button type="button" class="tab-btn" id="tabAccountBtn" onclick="switchSettingsTab('account')">🔑 My Login</button>
+        <button type="button" class="tab-btn hidden" id="tabUsersBtn" onclick="switchSettingsTab('users')">👥 Manage Team</button>
+      </div>
+
+      <!-- TAB 1: GITHUB SYNC -->
+      <div id="tabSync">
+        <p style="font-size:12px;color:var(--muted);margin-bottom:12px;">
+          Paste your Fine-Grained GitHub Token once on this phone. It is stored privately in this browser (never uploaded to the public repo) and syncs all customers, payments, and user passwords to <code>data.json</code>.
+        </p>
+        <div class="form-group">
+          <label>GitHub Repository</label>
+          <input class="input" value="kumarsabat2/sivasankara-star-connection (data.json)" disabled />
+        </div>
+        <div class="form-group">
+          <label>Fine-Grained Personal Access Token</label>
+          <input id="ghTokenInput" class="input" type="password" placeholder="github_pat_..." />
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:10px;">
+          <button type="button" class="btn btn-red btn-sm" onclick="clearGitHubToken()">Disconnect</button>
+          <button type="button" class="btn btn-blue" onclick="saveGitHubTokenAndSync()">Save & Sync Now</button>
+        </div>
+      </div>
+
+      <!-- TAB 2: MY USERNAME & PASSWORD -->
+      <div id="tabAccount" class="hidden">
+        <p style="font-size:12px;color:var(--muted);margin-bottom:12px;">
+          Change your own display name, login username, or password. Changes save immediately (and sync to GitHub if connected).
+        </p>
+        <form id="myAccountForm">
+          <div class="form-group">
+            <label>Display Name</label>
+            <input id="myDisplayName" class="input" required />
+          </div>
+          <div class="form-group">
+            <label>New Username</label>
+            <input id="myNewUsername" class="input" required />
+          </div>
+          <div class="form-group">
+            <label>New Password (leave blank to keep current)</label>
+            <input id="myNewPassword" class="input" type="password" minlength="4" placeholder="Enter new password" />
+          </div>
+          <button type="submit" class="btn btn-gold">Update My Login Details</button>
+        </form>
+      </div>
+
+      <!-- TAB 3: ADMIN MANAGE ALL USERS -->
+      <div id="tabUsers" class="hidden">
+        <p style="font-size:12px;color:var(--muted);margin-bottom:12px;">
+          Admin control: update any collector's username, display name, or password.
+        </p>
+        <div id="teamUsersList"></div>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" class="toast hidden"></div>
 
   <script>
-    const USERS = {
-      uncle:  { pass: 'star123',   name: 'Uncle (Owner)', role: 'Admin' },
-      ramesh: { pass: 'ramesh123', name: 'Ramesh',        role: 'Collector' },
-      suresh: { pass: 'suresh123', name: 'Suresh',        role: 'Collector' }
-    };
+    const GH_OWNER = 'kumarsabat2';
+    const GH_REPO  = 'sivasankara-star-connection';
+    const GH_FILE  = 'data.json';
 
-    const STORAGE_KEY = 'sivasankara_star_db_v2';
-    const SESSION_KEY = 'sivasankara_star_user_v2';
+    const STORAGE_KEY = 'sivasankara_star_db_v3';
+    const SESSION_KEY = 'sivasankara_star_user_v3';
+    const TOKEN_KEY   = 'sivasankara_star_gh_token';
+
+    const DEFAULT_USERS = [
+      { id: 'u1', username: 'uncle',  pass: 'star123',   name: 'Uncle (Owner)', role: 'Admin' },
+      { id: 'u2', username: 'ramesh', pass: 'ramesh123', name: 'Ramesh',        role: 'Collector' },
+      { id: 'u3', username: 'suresh', pass: 'suresh123', name: 'Suresh',        role: 'Collector' }
+    ];
 
     const DEFAULT_CUSTOMERS = [
       { id: 'c1', tv: 'STB-101', name: 'Venkatesh Goud', mobile: '9845101101', street: 'Main Road',     address: 'Near Bus Stand',    startDate: '2025-01-05', fee: 250 },
@@ -775,14 +851,11 @@
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
     }
 
-    function loadDB() {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        try { return JSON.parse(raw); } catch (e) {}
-      }
+    function getSeedDB() {
       const m = currentMonthStr();
-      const seed = {
-        customers: DEFAULT_CUSTOMERS,
+      return {
+        users: JSON.parse(JSON.stringify(DEFAULT_USERS)),
+        customers: JSON.parse(JSON.stringify(DEFAULT_CUSTOMERS)),
         payments: {
           [m]: {
             c1: { mode: 'Cash', by: 'Uncle (Owner)', at: new Date().toISOString(), amount: 250 },
@@ -791,50 +864,174 @@
           }
         }
       };
+    }
+
+    function loadLocalDB() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        try {
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed.users) || !parsed.users.length) {
+            parsed.users = JSON.parse(JSON.stringify(DEFAULT_USERS));
+          }
+          if (!Array.isArray(parsed.customers)) parsed.customers = [];
+          if (!parsed.payments || typeof parsed.payments !== 'object') parsed.payments = {};
+          return parsed;
+        } catch (e) {}
+      }
+      const seed = getSeedDB();
       localStorage.setItem(STORAGE_KEY, JSON.stringify(seed));
       return seed;
     }
 
-    function saveDB() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
-    }
-
-    let db = loadDB();
+    let db = loadLocalDB();
+    let dbSha = null;
     let activeUser = null;
     let payTargetId = null;
 
-    function doLogin(u, p) {
-      const userKey = String(u || '').trim().toLowerCase();
+    function getToken() { return localStorage.getItem(TOKEN_KEY) || ''; }
+
+    function updateSyncUI(statusText, isOnline) {
+      const loginTxt = document.getElementById('loginSyncStatus');
+      if (loginTxt) loginTxt.textContent = isOnline ? '🟢 Connected to GitHub Cloud (data.json)' : 'Cloud sync not connected on this device.';
+      const chip = document.getElementById('syncStatusChip');
+      if (chip) {
+        chip.textContent = statusText;
+        chip.classList.toggle('online', Boolean(isOnline));
+      }
+    }
+
+    function saveLocalDB() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+    }
+
+    async function saveDB(commitMsg = 'Update Sivasankara Star Connection data') {
+      saveLocalDB();
+      const token = getToken();
+      if (!token) return;
+      updateSyncUI('⏳ Saving...', true);
+      try {
+        // Ensure we have latest sha before putting
+        if (!dbSha) {
+          const getRes = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${GH_FILE}`, {
+            headers: { 'Authorization': `Bearer ${token}`, 'Accept': 'application/vnd.github+json' },
+            cache: 'no-store'
+          });
+          if (getRes.ok) {
+            const getJson = await getRes.json();
+            dbSha = getJson.sha;
+          }
+        }
+        const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(db, null, 2))));
+        const body = { message: commitMsg, content: encoded };
+        if (dbSha) body.sha = dbSha;
+
+        const res = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${GH_FILE}`, {
+          method: 'PUT',
+          headers: {
+            'Authorization': `Bearer ${token}`,
+            'Accept': 'application/vnd.github+json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(body)
+        });
+        if (!res.ok) {
+          updateSyncUI('⚠ Sync Conflict', false);
+          showToast('GitHub sync failed — tap Sync chip to refresh', true);
+          return false;
+        }
+        const result = await res.json();
+        dbSha = result.content.sha;
+        updateSyncUI('☁ Synced ✓', true);
+        return true;
+      } catch (e) {
+        updateSyncUI('⚠ Offline', false);
+        showToast('Saved locally (offline)', true);
+        return false;
+      }
+    }
+
+    async function syncNow(silent = false) {
+      const token = getToken();
+      if (!token) {
+        updateSyncUI('☁ Local Only', false);
+        if (!silent) openSettingsModal('sync');
+        return false;
+      }
+      updateSyncUI('⏳ Syncing...', true);
+      try {
+        const res = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${GH_FILE}`, {
+          headers: { 'Authorization': `Bearer ${token}`, 'Accept': 'application/vnd.github+json' },
+          cache: 'no-store'
+        });
+        if (res.status === 404) {
+          // data.json doesn't exist yet -> create it with current db
+          const ok = await saveDB('Initialize data.json');
+          if (!silent && ok) showToast('Created data.json on GitHub!');
+          return ok;
+        }
+        if (!res.ok) {
+          updateSyncUI('⚠ Token Error', false);
+          if (!silent) showToast('Could not connect to GitHub. Check token.', true);
+          return false;
+        }
+        const json = await res.json();
+        dbSha = json.sha;
+        const decoded = decodeURIComponent(escape(atob(json.content.replace(/
+/g, ''))));
+        const remote = JSON.parse(decoded);
+        db = {
+          users: Array.isArray(remote.users) && remote.users.length ? remote.users : JSON.parse(JSON.stringify(DEFAULT_USERS)),
+          customers: Array.isArray(remote.customers) ? remote.customers : [],
+          payments: remote.payments && typeof remote.payments === 'object' ? remote.payments : {}
+        };
+        saveLocalDB();
+        updateSyncUI('☁ Synced ✓', true);
+        if (activeUser) render();
+        if (!silent) showToast('Synced latest data from GitHub ✓');
+        return true;
+      } catch (e) {
+        updateSyncUI('⚠ Offline', false);
+        if (!silent) showToast('Sync failed — check internet connection', true);
+        return false;
+      }
+    }
+
+    function showToast(msg, isErr = false) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.toggle('error', Boolean(isErr));
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    // ---------------- LOGIN & LOGOUT ----------------
+    document.getElementById('loginForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const u = document.getElementById('loginUser').value.trim().toLowerCase();
+      const p = document.getElementById('loginPass').value;
       const err = document.getElementById('loginError');
-      if (USERS[userKey] && USERS[userKey].pass === p) {
-        activeUser = { username: userKey, ...USERS[userKey] };
+
+      if (getToken()) {
+        await syncNow(true);
+      }
+
+      const found = db.users.find(x => String(x.username).toLowerCase() === u && x.pass === p);
+      if (found) {
+        activeUser = { id: found.id, username: found.username, name: found.name, role: found.role };
         sessionStorage.setItem(SESSION_KEY, JSON.stringify(activeUser));
         err.classList.add('hidden');
         showApp();
-        return true;
+      } else {
+        err.textContent = 'Invalid username or password.';
+        err.classList.remove('hidden');
       }
-      err.textContent = 'Invalid username or password. Tap one of the accounts below to sign in.';
-      err.classList.remove('hidden');
-      return false;
-    }
-
-    function quickLogin(u, p) {
-      document.getElementById('loginUser').value = u;
-      document.getElementById('loginPass').value = p;
-      doLogin(u, p);
-    }
-
-    document.getElementById('loginForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      doLogin(
-        document.getElementById('loginUser').value,
-        document.getElementById('loginPass').value
-      );
     });
 
     function logout() {
       sessionStorage.removeItem(SESSION_KEY);
       activeUser = null;
+      document.getElementById('loginForm').reset();
       document.getElementById('appScreen').classList.add('hidden');
       document.getElementById('loginScreen').classList.remove('hidden');
     }
@@ -845,18 +1042,126 @@
       document.getElementById('activeUserChip').textContent = `👤 ${activeUser.name} (${activeUser.role})`;
       document.getElementById('monthPicker').value = currentMonthStr();
       document.getElementById('todayDateBadge').textContent = '📅 ' + new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+      updateSyncUI(getToken() ? '☁ Synced ✓' : '☁ Local Only', Boolean(getToken()));
       render();
     }
 
     document.getElementById('monthPicker').addEventListener('change', render);
 
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.remove('hidden');
-      setTimeout(() => t.classList.add('hidden'), 2400);
+    // ---------------- SETTINGS MODAL ----------------
+    function openSettingsModal(tab = 'account') {
+      document.getElementById('ghTokenInput').value = getToken();
+      const isAdmin = activeUser && activeUser.role === 'Admin';
+      document.getElementById('tabAccountBtn').classList.toggle('hidden', !activeUser);
+      document.getElementById('tabUsersBtn').classList.toggle('hidden', !isAdmin);
+
+      if (activeUser) {
+        const me = db.users.find(u => u.id === activeUser.id) || activeUser;
+        document.getElementById('myDisplayName').value = me.name || '';
+        document.getElementById('myNewUsername').value = me.username || '';
+        document.getElementById('myNewPassword').value = '';
+      }
+      if (isAdmin) renderTeamUsersList();
+
+      switchSettingsTab(activeUser ? tab : 'sync');
+      document.getElementById('settingsModal').classList.remove('hidden');
     }
 
+    function closeSettingsModal() {
+      document.getElementById('settingsModal').classList.add('hidden');
+    }
+
+    function switchSettingsTab(tab) {
+      ['sync', 'account', 'users'].forEach(t => {
+        document.getElementById('tab' + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle('hidden', t !== tab);
+        document.getElementById('tab' + t.charAt(0).toUpperCase() + t.slice(1) + 'Btn').classList.toggle('active', t === tab);
+      });
+    }
+
+    async function saveGitHubTokenAndSync() {
+      const token = document.getElementById('ghTokenInput').value.trim();
+      if (!token) { showToast('Please paste your GitHub token', true); return; }
+      localStorage.setItem(TOKEN_KEY, token);
+      dbSha = null;
+      const ok = await syncNow(false);
+      if (ok) closeSettingsModal();
+    }
+
+    function clearGitHubToken() {
+      localStorage.removeItem(TOKEN_KEY);
+      dbSha = null;
+      updateSyncUI('☁ Local Only', false);
+      document.getElementById('ghTokenInput').value = '';
+      showToast('Disconnected GitHub Sync');
+    }
+
+    document.getElementById('myAccountForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      if (!activeUser) return;
+      const newName = document.getElementById('myDisplayName').value.trim();
+      const newUser = document.getElementById('myNewUsername').value.trim().toLowerCase();
+      const newPass = document.getElementById('myNewPassword').value;
+
+      const clash = db.users.find(u => u.id !== activeUser.id && u.username.toLowerCase() === newUser);
+      if (clash) { showToast('That username is already taken!', true); return; }
+
+      const idx = db.users.findIndex(u => u.id === activeUser.id);
+      if (idx >= 0) {
+        db.users[idx].name = newName;
+        db.users[idx].username = newUser;
+        if (newPass) db.users[idx].pass = newPass;
+        activeUser = { id: db.users[idx].id, username: newUser, name: newName, role: db.users[idx].role };
+        sessionStorage.setItem(SESSION_KEY, JSON.stringify(activeUser));
+        document.getElementById('activeUserChip').textContent = `👤 ${activeUser.name} (${activeUser.role})`;
+        await saveDB('Update user credentials');
+        showToast('Login details updated ✓');
+        closeSettingsModal();
+        render();
+      }
+    });
+
+    function renderTeamUsersList() {
+      const container = document.getElementById('teamUsersList');
+      container.innerHTML = db.users.map(u => `
+        <div class="user-edit-card">
+          <div style="font-size:12px;color:#fde68a;font-weight:700;margin-bottom:8px;">${u.role}</div>
+          <div class="grid-2" style="margin-bottom:8px;">
+            <input class="input" style="padding:8px 10px;font-size:13px;" id="un_${u.id}" value="${u.username}" placeholder="Username" />
+            <input class="input" style="padding:8px 10px;font-size:13px;" id="nm_${u.id}" value="${u.name}" placeholder="Display Name" />
+          </div>
+          <div style="display:flex;gap:8px;">
+            <input class="input" style="padding:8px 10px;font-size:13px;" id="pw_${u.id}" type="password" placeholder="New password (optional)" />
+            <button type="button" class="btn btn-blue btn-sm" onclick="adminSaveUser('${u.id}')">Save</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function adminSaveUser(id) {
+      const newUser = document.getElementById('un_' + id).value.trim().toLowerCase();
+      const newName = document.getElementById('nm_' + id).value.trim();
+      const newPass = document.getElementById('pw_' + id).value;
+      if (!newUser || !newName) { showToast('Username and name are required', true); return; }
+      const clash = db.users.find(u => u.id !== id && u.username.toLowerCase() === newUser);
+      if (clash) { showToast('Username already used by another account', true); return; }
+
+      const idx = db.users.findIndex(u => u.id === id);
+      if (idx >= 0) {
+        db.users[idx].username = newUser;
+        db.users[idx].name = newName;
+        if (newPass) db.users[idx].pass = newPass;
+        if (activeUser && activeUser.id === id) {
+          activeUser = { id, username: newUser, name: newName, role: db.users[idx].role };
+          sessionStorage.setItem(SESSION_KEY, JSON.stringify(activeUser));
+          document.getElementById('activeUserChip').textContent = `👤 ${activeUser.name} (${activeUser.role})`;
+        }
+        await saveDB('Admin updated team user credentials');
+        document.getElementById('pw_' + id).value = '';
+        showToast(`Saved ${newName}'s account ✓`);
+      }
+    }
+
+    // ---------------- RENDER DASHBOARD ----------------
     function render() {
       const month = document.getElementById('monthPicker').value || currentMonthStr();
       const monthPays = db.payments[month] || {};
@@ -873,11 +1178,8 @@
 
       const totalConn = db.customers.length;
       let target = 0, collected = 0, paidCount = 0;
-      const tally = {
-        'Uncle (Owner)': { cash: 0, upi: 0, count: 0 },
-        'Ramesh':        { cash: 0, upi: 0, count: 0 },
-        'Suresh':        { cash: 0, upi: 0, count: 0 }
-      };
+      const tally = {};
+      db.users.forEach(u => { tally[u.name] = { cash: 0, upi: 0, count: 0 }; });
 
       db.customers.forEach(c => {
         target += Number(c.fee);
@@ -970,6 +1272,7 @@
       }).join('');
     }
 
+    // ---------------- PAYMENTS ----------------
     function openPayModal(id) {
       const c = db.customers.find(x => x.id === id);
       if (!c) return;
@@ -984,7 +1287,7 @@
       payTargetId = null;
     }
 
-    function confirmPayment() {
+    async function confirmPayment() {
       if (!payTargetId) return;
       const month = document.getElementById('monthPicker').value || currentMonthStr();
       const c = db.customers.find(x => x.id === payTargetId);
@@ -996,22 +1299,23 @@
         at: new Date().toISOString(),
         amount: Number(c.fee)
       };
-      saveDB();
       closePayModal();
       render();
+      await saveDB(`Payment: ${c.name} (${c.tv}) - ${month}`);
       showToast(`Marked ${c.name} as Paid (${mode})`);
     }
 
-    function undoPay(id) {
+    async function undoPay(id) {
       const month = document.getElementById('monthPicker').value || currentMonthStr();
       if (db.payments[month] && db.payments[month][id]) {
         delete db.payments[month][id];
-        saveDB();
         render();
+        await saveDB(`Undo payment for ${id} - ${month}`);
         showToast('Payment reverted to Pending');
       }
     }
 
+    // ---------------- CUSTOMERS ----------------
     function openCustomerModal(id = null) {
       document.getElementById('customerForm').reset();
       document.getElementById('editId').value = id || '';
@@ -1037,7 +1341,7 @@
       document.getElementById('customerModal').classList.add('hidden');
     }
 
-    document.getElementById('customerForm').addEventListener('submit', function(e) {
+    document.getElementById('customerForm').addEventListener('submit', async function(e) {
       e.preventDefault();
       const id = document.getElementById('editId').value;
       const obj = {
@@ -1053,21 +1357,20 @@
       if (id) {
         const idx = db.customers.findIndex(x => x.id === id);
         if (idx >= 0) db.customers[idx] = obj;
-        showToast('Customer updated');
       } else {
         db.customers.push(obj);
-        showToast('New connection added');
       }
-      saveDB();
       closeCustomerModal();
       render();
+      await saveDB(id ? `Edit customer: ${obj.name}` : `Add customer: ${obj.name}`);
+      showToast(id ? 'Customer updated' : 'New connection added');
     });
 
-    function deleteCustomer(id) {
+    async function deleteCustomer(id) {
       if (!confirm('Delete this customer connection?')) return;
       db.customers = db.customers.filter(x => x.id !== id);
-      saveDB();
       render();
+      await saveDB(`Delete customer ${id}`);
       showToast('Customer deleted');
     }
 
@@ -1087,6 +1390,8 @@
     }
 
     (function init() {
+      updateSyncUI(getToken() ? '☁ Sync Ready' : '☁ Local Only', Boolean(getToken()));
+      if (getToken()) syncNow(true);
       const saved = sessionStorage.getItem(SESSION_KEY);
       if (saved) {
         try { activeUser = JSON.parse(saved); showApp(); } catch (e) {}

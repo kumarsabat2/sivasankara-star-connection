@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Sivasankara Star Connection — Jagapur Village | Collection & Monitoring</title>
+  <style>
+    :root {
+      --bg: #070b1a;
+      --bg-2: #0d142b;
+      --card: #121b38;
+      --card-2: #18244a;
+      --border: rgba(251, 191, 36, 0.22);
+      --border-soft: rgba(148, 163, 184, 0.16);
+      --gold: #fbbf24;
+      --gold-dark: #d97706;
+      --blue: #3b82f6;
+      --cyan: #22d3ee;
+      --green: #10b981;
+      --red: #ef4444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(251, 191, 36, 0.12), transparent 35%),
+        radial-gradient(circle at 88% 12%, rgba(59, 130, 246, 0.16), transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(34, 211, 238, 0.08), transparent 45%),
+        linear-gradient(180deg, var(--bg) 0%, #050814 100%);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Animated Starfield background */
+    .starfield {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        radial-gradient(2px 2px at 20px 30px, rgba(255,255,255,0.6), transparent),
+        radial-gradient(1.5px 1.5px at 90px 80px, rgba(251,191,36,0.65), transparent),
+        radial-gradient(1px 1px at 160px 120px, rgba(255,255,255,0.5), transparent),
+        radial-gradient(2px 2px at 240px 50px, rgba(34,211,238,0.5), transparent),
+        radial-gradient(1.5px 1.5px at 310px 170px, rgba(255,255,255,0.45), transparent),
+        radial-gradient(1px 1px at 400px 90px, rgba(251,191,36,0.5), transparent);
+      background-size: 420px 220px;
+      opacity: 0.55;
+      animation: twinkle 6s ease-in-out infinite alternate;
+    }
+
+    @keyframes twinkle {
+      from { opacity: 0.35; }
+      to { opacity: 0.7; }
+    }
+
+    .hidden { display: none !important; }
+
+    /* ---------------- LOGIN SCREEN ---------------- */
+    #loginScreen {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 440px;
+      background: linear-gradient(160deg, rgba(18, 27, 56, 0.96), rgba(10, 15, 34, 0.98));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 40px rgba(251, 191, 36, 0.08);
+      backdrop-filter: blur(14px);
+    }
+
+    .brand-hero {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .star-logo-wrap {
+      width: 86px;
+      height: 86px;
+      margin: 0 auto 12px;
+      border-radius: 22px;
+      background: radial-gradient(circle at 35% 30%, #fde68a 0%, #f59e0b 45%, #b45309 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 32px rgba(251, 191, 36, 0.45);
+      border: 2px solid rgba(255,255,255,0.35);
+      position: relative;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 8px #10b981;
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.6; }
+    }
+
+    .brand-hero h1 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      background: linear-gradient(90deg, #ffffff, #fde68a, #f59e0b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.25;
+    }
+
+    .brand-hero p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      color: #cbd5e1;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(5, 8, 20, 0.85);
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.16);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: transform 0.12s, opacity 0.15s, background 0.2s;
+    }
+
+    .btn:active { transform: scale(0.97); }
+
+    .btn-gold {
+      width: 100%;
+      background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+      color: #0b1022;
+      box-shadow: 0 8px 22px rgba(245, 158, 11, 0.35);
+    }
+
+    .btn-blue { background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: #fff; }
+    .btn-green { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); }
+    .btn-red { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.38); }
+    .btn-ghost { background: rgba(148, 163, 184, 0.12); color: #e2e8f0; border: 1px solid rgba(148, 163, 184, 0.22); }
+    .btn-sm { padding: 7px 11px; font-size: 12px; border-radius: 10px; }
+
+    .login-error {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+      font-size: 12.5px;
+      text-align: center;
+    }
+
+    .quick-creds {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .quick-creds-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .cred-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .cred-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(251, 191, 36, 0.2);
+      color: #e2e8f0;
+      cursor: pointer;
+      font-size: 12.5px;
+      text-align: left;
+      transition: background 0.18s;
+    }
+
+    .cred-btn:hover { background: rgba(251, 191, 36, 0.1); }
+    .cred-btn code {
+      color: #fde68a;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 11.5px;
+    }
+
+    /* ---------------- APP SHELL ---------------- */
+    #appScreen {
+      position: relative;
+      z-index: 2;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 14px 48px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 20px;
+      background: linear-gradient(120deg, rgba(18, 27, 56, 0.96), rgba(13, 20, 43, 0.96));
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+      margin-bottom: 14px;
+    }
+
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .mini-star-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: radial-gradient(circle at 30% 30%, #fde68a, #f59e0b 55%, #b45309);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 18px rgba(251, 191, 36, 0.35);
+      flex-shrink: 0;
+    }
+
+    .topbar-brand h2 {
+      font-size: 17px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.2;
+    }
+
+    .topbar-brand small {
+      color: #fde68a;
+      font-size: 12px;
+      display: block;
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .user-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.16);
+      border: 1px solid rgba(59, 130, 246, 0.38);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #bfdbfe;
+    }
+
+    /* Banner strip */
+    .monitor-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: 16px;
+      background: linear-gradient(90deg, rgba(251, 191, 36, 0.14), rgba(59, 130, 246, 0.12), rgba(16, 185, 129, 0.1));
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .signal-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sig-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(5, 8, 20, 0.55);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: #e2e8f0;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 820px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .kpi-card {
+      background: linear-gradient(160deg, var(--card), #0f1731);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 15px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card::after {
+      content: "★";
+      position: absolute;
+      right: 10px;
+      top: 6px;
+      font-size: 26px;
+      opacity: 0.08;
+      color: var(--gold);
+    }
+
+    .kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .kpi-val { font-size: 24px; font-weight: 800; margin-top: 6px; }
+    .kpi-sub { font-size: 11.5px; color: #cbd5e1; margin-top: 4px; opacity: 0.85; }
+
+    .text-gold { color: var(--gold); }
+    .text-green { color: #34d399; }
+    .text-red { color: #f87171; }
+    .text-cyan { color: var(--cyan); }
+
+    /* Collector Tally & Progress */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .panel-title { font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+
+    .progress-track {
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      overflow: hidden;
+      margin: 8px 0 14px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #f59e0b, #10b981);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .collector-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 680px) {
+      .collector-row { grid-template-columns: 1fr; }
+    }
+
+    .collector-card {
+      background: rgba(5, 8, 20, 0.45);
+      border: 1px solid rgba(251, 191, 36, 0.16);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Controls */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .controls-bar .input { flex: 1 1 200px; }
+    .controls-bar select.input { flex: 0 0 155px; }
+
+    /* Table / Cards */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      min-width: 720px;
+    }
+
+    th, td {
+      padding: 11px 10px;
+      text-align: left;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    th {
+      color: #fde68a;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      background: rgba(5, 8, 20, 0.45);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .pill-paid { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .pill-pending { background: rgba(239, 68, 68, 0.15); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
+
+    .action-group { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(2, 6, 23, 0.8);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 440px;
+      background: #111a36;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-head h3 { font-size: 17px; font-weight: 800; color: #fde68a; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .footer-note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 22px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      background: #10b981;
+      color: #052e16;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.45);
+    }
+  </style>
+</head>
+<body>
+  <div class="starfield"></div>
+
+  <!-- ================= LOGIN PAGE ================= -->
+  <section id="loginScreen">
+    <div class="login-card">
+      <div class="brand-hero">
+        <div class="star-logo-wrap" aria-label="Sivasankara Star Logo">
+          <!-- Custom Star Cable / Satellite SVG Logo -->
+          <svg width="56" height="56" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="32" cy="32" r="28" stroke="#ffffff" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="4 3"/>
+            <path d="M32 7L38.9 21.1L54.4 23.3L43.2 34.2L45.8 49.7L32 42.4L18.2 49.7L20.8 34.2L9.6 23.3L25.1 21.1L32 7Z"
+                  fill="#0b1022" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round"/>
+            <circle cx="32" cy="31" r="6" fill="#fbbf24"/>
+            <path d="M22 14C27.5 10.5 36.5 10.5 42 14" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="live-pill"><span class="live-dot"></span> Cable TV Collection & Monitoring</div>
+        <h1>★ SIVASANKARA STAR CONNECTION</h1>
+        <p>Jagapur Village • Doorstep Billing & Live Collection Portal</p>
+      </div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginUser">Username</label>
+          <input id="loginUser" class="input" type="text" placeholder="Enter username (e.g. uncle)" required autocomplete="username" />
+        </div>
+        <div class="form-group">
+          <label for="loginPass">Password</label>
+          <input id="loginPass" class="input" type="password" placeholder="Enter password" required autocomplete="current-password" />
+        </div>
+        <button type="submit" class="btn btn-gold">Sign In to Collection Portal →</button>
+        <div id="loginError" class="login-error hidden"></div>
+      </form>
+
+      <div class="quick-creds">
+        <div class="quick-creds-title">Team Login Details (Tap to Autofill)</div>
+        <div class="cred-grid">
+          <button type="button" class="cred-btn" onclick="fillCreds('uncle','star123')">
+            <span><strong>👑 Uncle (Owner / Admin)</strong></span>
+            <code>uncle / star123</code>
+          </button>
+          <button type="button" class="cred-btn" onclick="fillCreds('ramesh','ramesh123')">
+            <span><strong>🛵 Ramesh (Collector)</strong></span>
+            <code>ramesh / ramesh123</code>
+          </button>
+          <button type="button" class="cred-btn" onclick="fillCreds('suresh','suresh123')">
+            <span><strong>🛵 Suresh (Collector)</strong></span>
+            <code>suresh / suresh123</code>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MAIN DASHBOARD ================= -->
+  <main id="appScreen" class="hidden">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <div class="mini-star-logo">
+          <svg width="32" height="32" viewBox="0 0 64 64" fill="none">
+            <path d="M32 7L38.9 21.1L54.4 23.3L43.2 34.2L45.8 49.7L32 42.4L18.2 49.7L20.8 34.2L9.6 23.3L25.1 21.1L32 7Z"
+                  fill="#0b1022" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+            <circle cx="32" cy="31" r="5.5" fill="#fbbf24"/>
+          </svg>
+        </div>
+        <div>
+          <h2>★ Sivasankara Star Connection</h2>
+          <small>Jagapur Village • TV Cable Collection & Monitoring</small>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span class="user-chip" id="activeUserChip">👤 Uncle</span>
+        <input type="month" id="monthPicker" class="input" style="width:155px;padding:7px 10px;font-size:13px;" />
+        <button class="btn btn-ghost btn-sm" onclick="exportCSV()">⬇ CSV</button>
+        <button class="btn btn-red btn-sm" onclick="logout()">Logout</button>
+      </div>
+    </header>
+
+    <section class="monitor-banner">
+      <div>
+        <strong style="color:#fde68a;font-size:14px;">📡 Live Star Signal & Collection Monitor</strong>
+        <div style="font-size:12px;color:#cbd5e1;margin-top:2px;">
+          Mark payments instantly at the doorstep so other collectors never ask the same house twice.
+        </div>
+      </div>
+      <div class="signal-badges">
+        <span class="sig-badge">⭐ HD + SD Packs</span>
+        <span class="sig-badge">🟢 Network: Active</span>
+        <span class="sig-badge" id="todayDateBadge">📅 Today</span>
+      </div>
+    </section>
+
+    <!-- KPI CARDS -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Total Connections</div>
+        <div class="kpi-val text-cyan" id="kpiTotal">0</div>
+        <div class="kpi-sub">Active TV / STB Boxes</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">This Month Collected</div>
+        <div class="kpi-val text-green" id="kpiCollected">₹0</div>
+        <div class="kpi-sub" id="kpiPaidCount">0 houses paid</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Pending Dues</div>
+        <div class="kpi-val text-red" id="kpiPending">₹0</div>
+        <div class="kpi-sub" id="kpiPendingCount">0 houses pending</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Collection Rate</div>
+        <div class="kpi-val text-gold" id="kpiRate">0%</div>
+        <div class="kpi-sub" id="kpiTarget">Monthly Target: ₹0</div>
+      </div>
+    </section>
+
+    <!-- PROGRESS + COLLECTOR MONITORING -->
+    <section class="panel">
+      <div class="panel-head">
+        <div class="panel-title">⭐ Monthly Collection Progress & Collector Tally</div>
+        <span style="font-size:12px;color:var(--muted);" id="progressLabel">0 / 0 Paid</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressBar" style="width:0%;"></div>
+      </div>
+      <div class="collector-row" id="collectorTally"></div>
+    </section>
+
+    <!-- CUSTOMER LIST -->
+    <section class="panel">
+      <div class="panel-head">
+        <div class="panel-title">📺 Customer Connections & Doorstep Collection</div>
+        <button class="btn btn-gold btn-sm" style="width:auto;" onclick="openCustomerModal()">+ Add New Customer</button>
+      </div>
+
+      <div class="controls-bar">
+        <input id="searchInput" class="input" type="text" placeholder="Search Name, TV/STB No., Mobile, or Street..." oninput="render()" />
+        <select id="statusFilter" class="input" onchange="render()">
+          <option value="all">All Status</option>
+          <option value="pending">Pending Only</option>
+          <option value="paid">Paid Only</option>
+        </select>
+        <select id="streetFilter" class="input" onchange="render()">
+          <option value="all">All Streets</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>TV / STB No.</th>
+              <th>Customer & Mobile</th>
+              <th>Street / Address</th>
+              <th>Start Date</th>
+              <th>Fee</th>
+              <th>Status / Collected By</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="customerTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      ★ Sivasankara Star Connection — Jagapur Village • Saved locally on this device (note: for live multi-phone sync, connect to a cloud database).
+    </footer>
+  </main>
+
+  <!-- ADD / EDIT CUSTOMER MODAL -->
+  <div id="customerModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modalTitle">Add New TV Connection</h3>
+        <button class="btn btn-ghost btn-sm" onclick="closeCustomerModal()">✕</button>
+      </div>
+      <form id="customerForm">
+        <input type="hidden" id="editId" />
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Customer Name *</label>
+            <input id="cName" class="input" required placeholder="e.g. Narayana Rao" />
+          </div>
+          <div class="form-group">
+            <label>TV / STB Number *</label>
+            <input id="cTv" class="input" required placeholder="e.g. STB-109" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Mobile Number *</label>
+            <input id="cMobile" class="input" required placeholder="10-digit number" />
+          </div>
+          <div class="form-group">
+            <label>Monthly Fee (₹) *</label>
+            <input id="cFee" class="input" type="number" min="1" value="250" required />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Start Date *</label>
+            <input id="cStart" class="input" type="date" required />
+          </div>
+          <div class="form-group">
+            <label>Street / Area *</label>
+            <input id="cStreet" class="input" required placeholder="e.g. Main Road" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>House Address / Landmark</label>
+          <input id="cAddress" class="input" placeholder="e.g. Near Temple, Jagapur" />
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px;">
+          <button type="button" class="btn btn-ghost" onclick="closeCustomerModal()">Cancel</button>
+          <button type="submit" class="btn btn-blue">Save Customer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- PAY MODAL -->
+  <div id="payModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Collect Payment</h3>
+        <button class="btn btn-ghost btn-sm" onclick="closePayModal()">✕</button>
+      </div>
+      <div id="payCustomerInfo" style="margin-bottom:14px;font-size:13.5px;color:#e2e8f0;background:rgba(5,8,20,0.5);padding:12px;border-radius:12px;"></div>
+      <div class="form-group">
+        <label>Payment Mode</label>
+        <select id="payMode" class="input">
+          <option value="Cash">💵 Cash</option>
+          <option value="UPI">📱 UPI / PhonePe / GPay</option>
+        </select>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px;">
+        <button type="button" class="btn btn-ghost" onclick="closePayModal()">Cancel</button>
+        <button type="button" class="btn btn-green" onclick="confirmPayment()">✓ Confirm Paid</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    const USERS = {
+      uncle:  { pass: 'star123',   name: 'Uncle (Owner)', role: 'Admin' },
+      ramesh: { pass: 'ramesh123', name: 'Ramesh',        role: 'Collector' },
+      suresh: { pass: 'suresh123', name: 'Suresh',        role: 'Collector' }
+    };
+
+    const STORAGE_KEY = 'sivasankara_star_db_v2';
+    const SESSION_KEY = 'sivasankara_star_user_v2';
+
+    const DEFAULT_CUSTOMERS = [
+      { id: 'c1', tv: 'STB-101', name: 'Venkatesh Goud',   mobile: '9845101101', street: 'Main Road',    address: 'Near Bus Stand',   startDate: '2025-01-05', fee: 250 },
+      { id: 'c2', tv: 'STB-102', name: 'Lakshmi Devi',     mobile: '9845101102', street: 'Temple Street',address: 'Opp. Shiva Temple',startDate: '2025-02-10', fee: 300 },
+      { id: 'c3', tv: 'STB-103', name: 'Srinivasulu M',    mobile: '9845101103', street: 'School Road',  address: 'House #14',        startDate: '2024-11-12', fee: 250 },
+      { id: 'c4', tv: 'STB-104', name: 'Padma Reddy',      mobile: '9845101104', street: 'Main Road',    address: 'Beside Kirana',    startDate: '2025-03-01', fee: 250 },
+      { id: 'c5', tv: 'STB-105', name: 'Raju Naik',        mobile: '9845101105', street: 'SC Colony',    address: 'Plot 22',          startDate: '2024-08-19', fee: 200 },
+      { id: 'c6', tv: 'STB-106', name: 'Anjaneyulu K',     mobile: '9845101106', street: 'Temple Street',address: 'Corner House',     startDate: '2025-04-04', fee: 300 },
+      { id: 'c7', tv: 'STB-107', name: 'Kaveri Bai',       mobile: '9845101107', street: 'School Road',  address: 'Near Water Tank',  startDate: '2025-05-15', fee: 250 },
+      { id: 'c8', tv: 'STB-108', name: 'Mahesh Kumar',     mobile: '9845101108', street: 'Main Road',    address: 'Auto Stand Lane',  startDate: '2025-06-01', fee: 300 }
+    ];
+
+    function currentMonthStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+    }
+
+    function loadDB() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        try { return JSON.parse(raw); } catch (e) {}
+      }
+      const m = currentMonthStr();
+      const seed = {
+        customers: DEFAULT_CUSTOMERS,
+        payments: {
+          [m]: {
+            c1: { mode: 'Cash', by: 'Uncle (Owner)', at: new Date().toISOString(), amount: 250 },
+            c2: { mode: 'UPI',  by: 'Ramesh',        at: new Date().toISOString(), amount: 300 },
+            c4: { mode: 'Cash', by: 'Suresh',        at: new Date().toISOString(), amount: 250 }
+          }
+        }
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(seed));
+      return seed;
+    }
+
+    function saveDB() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+    }
+
+    let db = loadDB();
+    let activeUser = null;
+    let payTargetId = null;
+
+    // Login handlers
+    function fillCreds(u, p) {
+      document.getElementById('loginUser').value = u;
+      document.getElementById('loginPass').value = p;
+      document.getElementById('loginError').classList.add('hidden');
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const u = document.getElementById('loginUser').value.trim().toLowerCase();
+      const p = document.getElementById('loginPass').value;
+      const err = document.getElementById('loginError');
+      if (USERS[u] && USERS[u].pass === p) {
+        activeUser = { username: u, ...USERS[u] };
+        sessionStorage.setItem(SESSION_KEY, JSON.stringify(activeUser));
+        err.classList.add('hidden');
+        showApp();
+      } else {
+        err.textContent = 'Invalid username or password. Tap one of the accounts below to autofill.';
+        err.classList.remove('hidden');
+      }
+    });
+
+    function logout() {
+      sessionStorage.removeItem(SESSION_KEY);
+      activeUser = null;
+      document.getElementById('appScreen').classList.add('hidden');
+      document.getElementById('loginScreen').classList.remove('hidden');
+    }
+
+    function showApp() {
+      document.getElementById('loginScreen').classList.add('hidden');
+      document.getElementById('appScreen').classList.remove('hidden');
+      document.getElementById('activeUserChip').textContent = `👤 ${activeUser.name} (${activeUser.role})`;
+      document.getElementById('monthPicker').value = currentMonthStr();
+      document.getElementById('todayDateBadge').textContent = '📅 ' + new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+      render();
+    }
+
+    document.getElementById('monthPicker').addEventListener('change', render);
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2400);
+    }
+
+    function render() {
+      const month = document.getElementById('monthPicker').value || currentMonthStr();
+      const monthPays = db.payments[month] || {};
+      const search = document.getElementById('searchInput').value.trim().toLowerCase();
+      const statusFilter = document.getElementById('statusFilter').value;
+      const streetFilter = document.getElementById('streetFilter').value;
+
+      // Populate street dropdown
+      const streetSelect = document.getElementById('streetFilter');
+      const prevStreet = streetSelect.value;
+      const streets = [...new Set(db.customers.map(c => c.street))].sort();
+      streetSelect.innerHTML = '<option value="all">All Streets</option>' +
+        streets.map(s => `<option value="${s}">${s}</option>`).join('');
+      if (streets.includes(prevStreet)) streetSelect.value = prevStreet;
+
+      // KPIs
+      const totalConn = db.customers.length;
+      let target = 0, collected = 0, paidCount = 0;
+      const tally = { 'Uncle (Owner)': { cash: 0, upi: 0, count: 0 }, 'Ramesh': { cash: 0, upi: 0, count: 0 }, 'Suresh': { cash: 0, upi: 0, count: 0 } };
+
+      db.customers.forEach(c => {
+        target += Number(c.fee);
+        const p = monthPays[c.id];
+        if (p) {
+          paidCount++;
+          const amt = Number(p.amount ?? c.fee);
+          collected += amt;
+          if (!tally[p.by]) tally[p.by] = { cash: 0, upi: 0, count: 0 };
+          tally[p.by].count++;
+          if (p.mode === 'UPI') tally[p.by].upi += amt;
+          else tally[p.by].cash += amt;
+        }
+      });
+
+      const pending = target - collected;
+      const pendingCount = totalConn - paidCount;
+      const rate = target ? Math.round((collected / target) * 100) : 0;
+
+      document.getElementById('kpiTotal').textContent = totalConn;
+      document.getElementById('kpiCollected').textContent = `₹${collected.toLocaleString('en-IN')}`;
+      document.getElementById('kpiPaidCount').textContent = `${paidCount} houses paid`;
+      document.getElementById('kpiPending').textContent = `₹${pending.toLocaleString('en-IN')}`;
+      document.getElementById('kpiPendingCount').textContent = `${pendingCount} houses pending`;
+      document.getElementById('kpiRate').textContent = `${rate}%`;
+      document.getElementById('kpiTarget').textContent = `Monthly Target: ₹${target.toLocaleString('en-IN')}`;
+      document.getElementById('progressBar').style.width = `${rate}%`;
+      document.getElementById('progressLabel').textContent = `${paidCount} / ${totalConn} Paid (${rate}%)`;
+
+      // Collector tally cards
+      document.getElementById('collectorTally').innerHTML = Object.entries(tally).map(([name, info]) => `
+        <div class="collector-card">
+          <div>
+            <div style="font-weight:700;font-size:13.5px;">${name}</div>
+            <div style="font-size:11.5px;color:var(--muted);margin-top:2px;">${info.count} collections • Cash ₹${info.cash} • UPI ₹${info.upi}</div>
+          </div>
+          <div style="font-weight:800;font-size:16px;color:#fde68a;">₹${info.cash + info.upi}</div>
+        </div>
+      `).join('');
+
+      // Filtered rows
+      const rows = db.customers.filter(c => {
+        const isPaid = Boolean(monthPays[c.id]);
+        if (statusFilter === 'paid' && !isPaid) return false;
+        if (statusFilter === 'pending' && isPaid) return false;
+        if (streetFilter !== 'all' && c.street !== streetFilter) return false;
+        if (search) {
+          const blob = `${c.name} ${c.tv} ${c.mobile} ${c.street} ${c.address}`.toLowerCase();
+          if (!blob.includes(search)) return false;
+        }
+        return true;
+      });
+
+      const tbody = document.getElementById('customerTableBody');
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:24px;">No matching customers found.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = rows.map(c => {
+        const p = monthPays[c.id];
+        const waText = p
+          ? `Hello ${c.name}, thank you for paying Rs.${c.fee} for Sivasankara Star Connection (${c.tv}) for ${month} via ${p.mode}. Collected by ${p.by}. - Jagapur Village`
+          : `Hello ${c.name}, gentle reminder that your Sivasankara Star Connection (${c.tv}) bill of Rs.${c.fee} for ${month} is pending. - Jagapur Village`;
+        const waUrl = `https://wa.me/91${c.mobile.replace(/\D/g,'').slice(-10)}?text=${encodeURIComponent(waText)}`;
+        const timeStr = p ? new Date(p.at).toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
+
+        return `
+          <tr>
+            <td><strong style="color:#fde68a;">${c.tv}</strong></td>
+            <td><strong>${c.name}</strong><br><span style="color:var(--muted);font-size:12px;">📞 ${c.mobile}</span></td>
+            <td>${c.street}<br><span style="color:var(--muted);font-size:12px;">${c.address || ''}</span></td>
+            <td>${c.startDate}</td>
+            <td><strong>₹${c.fee}</strong></td>
+            <td>
+              ${p
+                ? `<span class="status-pill pill-paid">✓ Paid (${p.mode})</span><div style="font-size:11px;color:var(--muted);margin-top:4px;">${p.by} • ${timeStr}</div>`
+                : `<span class="status-pill pill-pending">⏳ Pending</span>`}
+            </td>
+            <td>
+              <div class="action-group">
+                ${p
+                  ? `<button class="btn btn-ghost btn-sm" onclick="undoPay('${c.id}')">Undo</button>`
+                  : `<button class="btn btn-green btn-sm" onclick="openPayModal('${c.id}')">Mark Paid</button>`}
+                <a class="btn btn-blue btn-sm" style="text-decoration:none;" target="_blank" href="${waUrl}">WhatsApp</a>
+                <button class="btn btn-ghost btn-sm" onclick="openCustomerModal('${c.id}')">Edit</button>
+                <button class="btn btn-red btn-sm" onclick="deleteCustomer('${c.id}')">Del</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // Pay modal
+    function openPayModal(id) {
+      const c = db.customers.find(x => x.id === id);
+      if (!c) return;
+      payTargetId = id;
+      document.getElementById('payCustomerInfo').innerHTML =
+        `<strong>${c.name}</strong> (${c.tv})<br>Street: ${c.street}<br>Amount: <strong style="color:#fde68a;">₹${c.fee}</strong><br>Collector: <strong>${activeUser.name}</strong>`;
+      document.getElementById('payModal').classList.remove('hidden');
+    }
+
+    function closePayModal() {
+      document.getElementById('payModal').classList.add('hidden');
+      payTargetId = null;
+    }
+
+    function confirmPayment() {
+      if (!payTargetId) return;
+      const month = document.getElementById('monthPicker').value || currentMonthStr();
+      const c = db.customers.find(x => x.id === payTargetId);
+      const mode = document.getElementById('payMode').value;
+      if (!db.payments[month]) db.payments[month] = {};
+      db.payments[month][payTargetId] = {
+        mode,
+        by: activeUser.name,
+        at: new Date().toISOString(),
+        amount: Number(c.fee)
+      };
+      saveDB();
+      closePayModal();
+      render();
+      showToast(`Marked ${c.name} as Paid (${mode})`);
+    }
+
+    function undoPay(id) {
+      const month = document.getElementById('monthPicker').value || currentMonthStr();
+      if (db.payments[month] && db.payments[month][id]) {
+        delete db.payments[month][id];
+        saveDB();
+        render();
+        showToast('Payment reverted to Pending');
+      }
+    }
+
+    // Customer modal
+    function openCustomerModal(id = null) {
+      document.getElementById('customerForm').reset();
+      document.getElementById('editId').value = id || '';
+      if (id) {
+        const c = db.customers.find(x => x.id === id);
+        if (!c) return;
+        document.getElementById('modalTitle').textContent = 'Edit Customer';
+        document.getElementById('cName').value = c.name;
+        document.getElementById('cTv').value = c.tv;
+        document.getElementById('cMobile').value = c.mobile;
+        document.getElementById('cFee').value = c.fee;
+        document.getElementById('cStart').value = c.startDate;
+        document.getElementById('cStreet').value = c.street;
+        document.getElementById('cAddress').value = c.address || '';
+      } else {
+        document.getElementById('modalTitle').textContent = 'Add New TV Connection';
+        document.getElementById('cStart').value = new Date().toISOString().slice(0, 10);
+      }
+      document.getElementById('customerModal').classList.remove('hidden');
+    }
+
+    function closeCustomerModal() {
+      document.getElementById('customerModal').classList.add('hidden');
+    }
+
+    document.getElementById('customerForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = document.getElementById('editId').value;
+      const obj = {
+        id: id || 'c_' + Date.now(),
+        name: document.getElementById('cName').value.trim(),
+        tv: document.getElementById('cTv').value.trim(),
+        mobile: document.getElementById('cMobile').value.trim(),
+        fee: Number(document.getElementById('cFee').value) || 250,
+        startDate: document.getElementById('cStart').value,
+        street: document.getElementById('cStreet').value.trim(),
+        address: document.getElementById('cAddress').value.trim()
+      };
+      if (id) {
+        const idx = db.customers.findIndex(x => x.id === id);
+        if (idx >= 0) db.customers[idx] = obj;
+        showToast('Customer updated');
+      } else {
+        db.customers.push(obj);
+        showToast('New connection added');
+      }
+      saveDB();
+      closeCustomerModal();
+      render();
+    });
+
+    function deleteCustomer(id) {
+      if (!confirm('Delete this customer connection?')) return;
+      db.customers = db.customers.filter(x => x.id !== id);
+      saveDB();
+      render();
+      showToast('Customer deleted');
+    }
+
+    function exportCSV() {
+      const month = document.getElementById('monthPicker').value || currentMonthStr();
+      const monthPays = db.payments[month] || {};
+      const lines = [['TV No', 'Name', 'Mobile', 'Street', 'Address', 'Start Date', 'Fee', 'Status', 'Mode', 'Collected By']];
+      db.customers.forEach(c => {
+        const p = monthPays[c.id];
+        lines.push([c.tv, c.name, c.mobile, c.street, c.address || '', c.startDate, c.fee, p ? 'Paid' : 'Pending', p ? p.mode : '', p ? p.by : '']);
+      });
+      const csv = lines.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('
+');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+      a.download = `sivasankara_star_${month}.csv`;
+      a.click();
+    }
+
+    // Restore session if already logged in
+    (function init() {
+      const saved = sessionStorage.getItem(SESSION_KEY);
+      if (saved) {
+        try { activeUser = JSON.parse(saved); showApp(); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

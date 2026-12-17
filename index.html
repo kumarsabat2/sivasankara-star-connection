@@ -977,8 +977,7 @@
         }
         const json = await res.json();
         dbSha = json.sha;
-        const decoded = decodeURIComponent(escape(atob(json.content.replace(/
-/g, ''))));
+        const decoded = decodeURIComponent(escape(atob(json.content.replace(/\n/g, ''))));
         const remote = JSON.parse(decoded);
         db = {
           users: Array.isArray(remote.users) && remote.users.length ? remote.users : JSON.parse(JSON.stringify(DEFAULT_USERS)),

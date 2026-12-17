@@ -1,12 +1,57 @@
 {
   "users": [
-    { "id": "u1", "username": "uncle", "pass": "star123", "name": "Uncle (Owner)", "role": "Admin" },
-    { "id": "u2", "username": "ramesh", "pass": "ramesh123", "name": "Ramesh", "role": "Collector" },
-    { "id": "u3", "username": "suresh", "pass": "suresh123", "name": "Suresh", "role": "Collector" }
+    {
+      "id": "u1",
+      "username": "uncle",
+      "pass": "star123",
+      "name": "Uncle (Owner)",
+      "role": "Admin"
+    },
+    {
+      "id": "u2",
+      "username": "ramesh",
+      "pass": "ramesh123",
+      "name": "Ramesh",
+      "role": "Collector"
+    },
+    {
+      "id": "u3",
+      "username": "suresh",
+      "pass": "suresh123",
+      "name": "Suresh",
+      "role": "Collector"
+    }
   ],
   "customers": [
-    { "id": "c1", "tv": "STB-101", "name": "Venkatesh Goud", "mobile": "9845101101", "street": "Main Road", "address": "Near Bus Stand", "startDate": "2025-01-05", "fee": 250 },
-    { "id": "c2", "tv": "STB-102", "name": "Lakshmi Devi", "mobile": "9845101102", "street": "Temple Street", "address": "Opp. Shiva Temple", "startDate": "2025-02-10", "fee": 300 }
+    {
+      "id": "c1",
+      "tv": "STB-101",
+      "name": "Venkatesh Goud",
+      "mobile": "9845101101",
+      "street": "Main Road",
+      "address": "Near Bus Stand",
+      "startDate": "2025-01-05",
+      "fee": 250
+    },
+    {
+      "id": "c2",
+      "tv": "STB-102",
+      "name": "Lakshmi Devi",
+      "mobile": "9845101102",
+      "street": "Temple Street",
+      "address": "Opp. Shiva Temple",
+      "startDate": "2025-02-10",
+      "fee": 300
+    }
   ],
-  "payments": {}
+  "payments": {
+    "2026-12": {
+      "c2": {
+        "mode": "Cash",
+        "by": "Uncle (Owner)",
+        "at": "2026-12-17T17:09:23.372Z",
+        "amount": 300
+      }
+    }
+  }
 }

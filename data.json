@@ -93,6 +93,12 @@
         "by": "Siba Prasad",
         "at": "2026-12-17T18:37:11.120Z",
         "amount": 250
+      },
+      "c1": {
+        "mode": "Cash",
+        "by": "Siba Prasad",
+        "at": "2026-12-17T18:37:26.434Z",
+        "amount": 250
       }
     }
   }
